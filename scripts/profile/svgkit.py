@@ -8,6 +8,7 @@ web fonts. Only the faces a scene actually uses are embedded.
 from __future__ import annotations
 
 import base64
+import json
 import math
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -22,6 +23,35 @@ STACKS = {
     "label": "Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif",
     "serif": "'EB Garamond', Garamond, Georgia, serif",
 }
+
+METRICS = json.loads((FONT_DIR / "metrics.json").read_text())  # advance widths per character, in em
+
+
+def measure(s: str, font: str = "label", size: float = 11, spacing: float | None = None) -> float:
+    """Width of a line as text() draws it, from the font's own advance widths."""
+    if font == "label":
+        s = s.upper()
+    ls = spacing if spacing is not None else (0.14 * size if font == "label" else 0)
+    widths = METRICS["label" if font == "body" else font]
+    return sum(widths.get(ch, 0.55) * size + ls for ch in s) - (ls if s else 0)
+
+
+def wrap(s: str, width: float, font: str, size: float, max_lines: int) -> list[str]:
+    """Greedy word wrap; the last allowed line ends in an ellipsis if text is left over."""
+    lines: list[str] = []
+    words = s.split()
+    while words and len(lines) < max_lines:
+        line = words.pop(0)
+        while words and measure(f"{line} {words[0]}", font, size, 0) <= width:
+            line = f"{line} {words.pop(0)}"
+        lines.append(line)
+    if words:
+        last = lines[-1]
+        while last and measure(last + "…", font, size, 0) > width:
+            last = last.rsplit(" ", 1)[0] if " " in last else last[:-1]
+        lines[-1] = last.rstrip(",.;:") + "…"
+    return lines
+
 
 # Palettes from saad.services and Bibliotheca. grid is the contribution ramp, level 0 to 4.
 THEMES: dict[str, dict] = {
@@ -136,12 +166,13 @@ class Scene:
 
     def text(self, x: float, y: float, s: str, *, font: str = "label", size: float = 11, fill: str | None = None,
              anchor: str = "start", spacing: float | None = None, weight: int = 400, extra: str = "") -> str:
-        """Labels are Inter capitals with open tracking, as on saad.services; serif is EB Garamond."""
-        self.used.add(font)
+        """Labels are Inter capitals with open tracking, as on saad.services; body is plain Inter; serif is EB Garamond."""
+        face = "label" if font == "body" else font
+        self.used.add(face)
         if font == "label":
             s = s.upper()
         ls = spacing if spacing is not None else (0.14 * size if font == "label" else 0)
-        return (f'<text x="{f(x)}" y="{f(y)}" font-family="{STACKS[font]}" font-size="{f(size)}" font-weight="{weight}" '
+        return (f'<text x="{f(x)}" y="{f(y)}" font-family="{STACKS[face]}" font-size="{f(size)}" font-weight="{weight}" '
                 f'letter-spacing="{f(ls)}" text-anchor="{anchor}" fill="{fill or self.c["ink"]}" {extra}>{escape(s)}</text>')
 
     def render(self) -> str:

@@ -1,10 +1,14 @@
-"""The header, the ornaments, and the chronicle: an astrolabe of the year's
-commits with a plain contribution grid fading in beneath it."""
+"""The header, the ornaments, the work cards, and the chronicle: an astrolabe
+of the year's commits with a plain contribution grid fading in beneath it."""
 
 from __future__ import annotations
 
+import base64
+import datetime as dt
+from pathlib import Path
+
 from data import Day, Stats, levels
-from svgkit import Scene, arc_d, f, frame, polar
+from svgkit import Scene, arc_d, f, frame, measure, polar, wrap
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DIES = ["SOLIS", "LVNAE", "MARTIS", "MERCVRII", "IOVIS", "VENERIS", "SATVRNI"]  # Sunday first
@@ -125,15 +129,11 @@ def chronicle(days: list[Day], st: Stats, theme: str) -> Scene:
 
 
 def header(theme: str) -> Scene:
-    sc = Scene(880, 300, theme, title="Saad, full-stack developer")
+    sc = Scene(880, 300, theme, title="Saad")
     c = sc.c
     frame(sc)
-    sc.add(sc.rise(sc.text(52, 66, "saad.services · Folio I", size=10, fill=c["muted"]), 0.5))
-    sc.add(sc.line(52, 80, 330, 80, 0.7, 1.6, stroke=c["gold_lo"], stroke_width=0.75))
-    sc.add(sc.rise(sc.text(46, 178, "Saad", font="serif", size=112, spacing=-2), 0.9, 1.4))
-    sc.add(sc.rise(sc.text(52, 216, "Full-stack developer", font="serif", size=24, fill=c["muted"]), 1.4))
-    projects = "Bibliotheca · Ballpark · Reformat · Portfolio Risk Lab"
-    sc.add(sc.rise(sc.text(52, 252, projects, size=8.5, fill=c["gold"]), 1.8))
+    sc.add(sc.rise(sc.text(46, 186, "Saad", font="serif", size=120, spacing=-2), 0.9, 1.4))
+    sc.add(sc.line(52, 218, 236, 218, 1.6, 1.6, stroke=c["gold_lo"], stroke_width=0.75))
 
     # engraved armillary sphere
     cx, cy, R = 690.0, 150.0, 104.0
@@ -151,7 +151,77 @@ def header(theme: str) -> Scene:
            f'dur="240s" repeatCount="indefinite"/>{rosette(cx, cy, 30, c["gold"])}</g>')
     sc.add(sc.fade(f'<circle cx="{f(cx)}" cy="{f(cy)}" r="3" fill="{c["gold"]}"/>', 1.6))
     sc.add(sc.sheen(f'<path d="M{f(cx - R)} {f(cy)}a{f(R)} {f(R)} 0 1 0 {f(2 * R)} 0a{f(R)} {f(R)} 0 1 0 {f(-2 * R)} 0" '
-                    f'fill="none" stroke-width="1.4"/>' + sc.text(52, 252, projects, size=8.5), 4.0, period=7))
+                    f'fill="none" stroke-width="1.4"/>', 4.0, period=7))
+    return sc
+
+
+# ================================================================== works
+
+SHOTS = Path(__file__).parent / "shots"
+# Card copy for repos that are also on saad.services, shortened from the cards there.
+# A repo not listed here falls back to its GitHub description, language and topics.
+COPY = {
+    "ballpark": ("Ballpark", "Web app · Finance",
+                 "DCF and comparable-company valuation. Every input carries its source and date, "
+                 "and exports to Excel keep live formulas.", ["TypeScript", "Finance"]),
+    "reformat": ("Reformat", "Desktop app · macOS",
+                 "A native macOS workbench for everyday file jobs: images, PDFs, video to GIF and archives. "
+                 "Everything runs on the Mac.", ["Tauri", "Rust", "React"]),
+    "portfolio-risk-lab": ("Portfolio Risk Lab", "Python library",
+                           "Returns, volatility, drawdowns and Value at Risk for multi-asset portfolios, "
+                           "with every formula and assumption documented.", ["Python", "Streamlit", "pandas"]),
+}
+
+
+def work_text(work: dict) -> tuple[str, str, str, list[str]]:
+    """Title, kind, blurb and chips for a work card."""
+    key = work["name"].lower()
+    if key in COPY:
+        return COPY[key]
+    title = work["name"].replace("-", " ").replace("_", " ").title()
+    chips = [work["language"]] if work["language"] else []
+    chips += [t.replace("-", " ").title() for t in work["topics"] if t.lower() != work["language"].lower()]
+    return title, work["language"] or "Repository", work["description"], chips[:3]
+
+
+def work_card(work: dict, index: int, theme: str) -> Scene:
+    """One card of the Works grid, laid out like a project card on saad.services."""
+    title, kind, blurb, chips = work_text(work)
+    sc = Scene(560, 700, theme, title=f"{title}: {blurb}")
+    c = sc.c
+    t0 = 0.3 + index * 0.35  # cards arrive left to right, like the contribution grid
+    sc.add(f'<rect width="560" height="700" fill="{c["bg"]}"/>')
+    for k, (x0, y0, x1, y1) in enumerate(((10, 10, 550, 10), (550, 10, 550, 690), (550, 690, 10, 690), (10, 690, 10, 10))):
+        sc.add(sc.line(x0, y0, x1, y1, t0 + 0.2 * (k % 2), 1.4, stroke=c["line2"], stroke_width=1))
+    crosses = "".join(f"M{x - 5} {y}h10M{x} {y - 5}v10" for x in (10, 550) for y in (10, 690))
+    sc.add(sc.fade(f'<path d="{crosses}" stroke="{c["gold"]}" stroke-width="1.2"/>', t0 + 0.6, 1.0))
+
+    # preview: the screenshot from saad.services, or an engraved plate when there is none
+    x, y, w, h = 32, 32, 496, 310
+    shot = SHOTS / f"{work['name'].lower()}.jpg"
+    if shot.exists():
+        data = base64.b64encode(shot.read_bytes()).decode()
+        img = (f'<image href="data:image/jpeg;base64,{data}" x="{x}" y="{y}" width="{w}" height="{h}" '
+               f'preserveAspectRatio="xMidYMin slice"/>')
+    else:
+        img = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c["line"]}"/>'
+               + rosette(x + w / 2, y + h / 2 - 20, 34, c["gold"])
+               + sc.text(x + w / 2, y + h / 2 + 52, title, font="serif", size=30, anchor="middle", fill=c["muted"]))
+    sc.add(sc.fade(img + f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="{c["line2"]}"/>', t0 + 0.4, 1.4))
+
+    # topline, title with the saad.services arrow, blurb, chips
+    when = dt.date.fromisoformat(work["updated"]).strftime("%b %Y")
+    sc.add(sc.rise(sc.text(x, 392, kind, size=16, fill=c["muted"]) +
+                   sc.text(x + w, 392, when, size=16, fill=c["gold"], anchor="end"), t0 + 0.8))
+    tw = measure(title, "serif", 46)
+    ax, ay = x + tw + 14, 432
+    arrow = f'<path d="M{f(ax)} {ay}l14-14M{f(ax + 3)} {ay - 14}h11v11" fill="none" stroke="{c["gold"]}" stroke-width="2"/>'
+    sc.add(sc.rise(sc.text(x, 446, title, font="serif", size=46) + arrow, t0 + 1.0))
+    lines = wrap(blurb, w, "body", 23, 4)
+    body = "".join(sc.text(x, 494 + i * 34, ln, font="body", size=23, fill=c["muted"]) for i, ln in enumerate(lines))
+    sc.add(sc.rise(body, t0 + 1.2))
+    sep = "  /  "
+    sc.add(sc.rise(sc.text(x, 654, sep.join(chips), font="body", size=20, fill=c["muted"]), t0 + 1.4))
     return sc
 
 

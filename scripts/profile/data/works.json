@@ -1,0 +1,34 @@
+{
+ "source": "rest-seed",
+ "works": [
+  {
+   "name": "ballpark",
+   "url": "https://github.com/exfps/ballpark",
+   "description": "",
+   "language": "TypeScript",
+   "topics": [],
+   "updated": "2026-12-05"
+  },
+  {
+   "name": "reformat",
+   "url": "https://github.com/exfps/reformat",
+   "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
+   "language": "TypeScript",
+   "topics": [],
+   "updated": "2026-11-24"
+  },
+  {
+   "name": "Portfolio-risk-lab",
+   "url": "https://github.com/exfps/Portfolio-risk-lab",
+   "description": "Performance and risk analytics for a multi-asset portfolio: returns, drawdown, VaR, PDF/Excel export",
+   "language": "Python",
+   "topics": [
+    "portfolio-analytics",
+    "python",
+    "risk-management",
+    "streamlit"
+   ],
+   "updated": "2026-11-18"
+  }
+ ]
+}

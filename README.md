@@ -2,11 +2,9 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
-  <img alt="Saad, full-stack developer" src="./assets/header-dark.svg" width="100%">
+  <img alt="Saad" src="./assets/header-dark.svg" width="100%">
 </picture>
 </p>
-
-<p align="center"><a href="https://saad.services">saad.services</a></p>
 
 <p align="center">
 <picture>
@@ -16,12 +14,11 @@
 </picture>
 </p>
 
-| | |
-|:--|:--|
-| **[Bibliotheca](https://github.com/exfps/book-archive)** | A private reading archive: every book read, reviews, saved passages, shelves and lists. Next.js, Supabase. |
-| **[Ballpark](https://github.com/exfps/ballpark)** | DCF and comparable-company valuation. Every input carries its source and date; exports to Excel with live formulas. TypeScript. |
-| **[Reformat](https://github.com/exfps/reformat)** | A native macOS workbench for everyday file jobs: images, PDFs, video to GIF, archives. Runs entirely on the Mac. Tauri, Rust, React. |
-| **[Portfolio Risk Lab](https://github.com/exfps/Portfolio-risk-lab)** | Return, risk and drawdown analytics for multi-asset portfolios, with every formula documented. Python, pandas, Streamlit. |
+<!-- works:start -->
+<p align="center">
+<a href="https://github.com/exfps/ballpark"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/work-1-light.svg"><img alt="Ballpark: DCF and comparable-company valuation. Every input carries its source and date, and exports to Excel keep live formulas." src="./assets/work-1-dark.svg" width="33.3%"></picture></a><a href="https://github.com/exfps/reformat"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/work-2-light.svg"><img alt="Reformat: A native macOS workbench for everyday file jobs: images, PDFs, video to GIF and archives. Everything runs on the Mac." src="./assets/work-2-dark.svg" width="33.3%"></picture></a><a href="https://github.com/exfps/Portfolio-risk-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/work-3-light.svg"><img alt="Portfolio Risk Lab: Returns, volatility, drawdowns and Value at Risk for multi-asset portfolios, with every formula and assumption documented." src="./assets/work-3-dark.svg" width="33.3%"></picture></a>
+</p>
+<!-- works:end -->
 
 <p align="center">
 <picture>
