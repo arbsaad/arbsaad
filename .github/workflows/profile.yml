@@ -1,0 +1,37 @@
+name: Profile
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # daily, 03:17 in Maputo
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/profile/**", ".github/workflows/profile.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the profile SVGs from the contribution calendar
+        run: python scripts/profile/build.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit if anything changed
+        run: |
+          git add assets scripts/profile/data
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update profile commit history"
+          git push
