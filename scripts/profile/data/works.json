@@ -7,7 +7,7 @@
    "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
    "language": "Rust",
    "topics": [],
-   "updated": "2026-12-13"
+   "updated": "2026-12-14"
   },
   {
    "name": "ballpark",
