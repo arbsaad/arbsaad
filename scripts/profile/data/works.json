@@ -2,20 +2,20 @@
  "source": "graphql",
  "works": [
   {
+   "name": "reformat",
+   "url": "https://github.com/exfps/reformat",
+   "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
+   "language": "Rust",
+   "topics": [],
+   "updated": "2026-12-13"
+  },
+  {
    "name": "ballpark",
    "url": "https://github.com/exfps/ballpark",
    "description": "",
    "language": "TypeScript",
    "topics": [],
    "updated": "2026-12-05"
-  },
-  {
-   "name": "reformat",
-   "url": "https://github.com/exfps/reformat",
-   "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
-   "language": "TypeScript",
-   "topics": [],
-   "updated": "2026-11-24"
   },
   {
    "name": "Portfolio-risk-lab",
