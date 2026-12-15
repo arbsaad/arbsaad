@@ -113,10 +113,10 @@ def work_card(work: dict, index: int) -> Scene:
     if index == 2:
         sc.add(sc.text(cell - PAD, 44, "In development + newest public repos", size=13, fill=C["green"], anchor="end"))
     sc.add('<g transform="translate(0 64)">')
-    # an animated .gif wins over a still .jpg
-    shot = next((p for p in (SHOTS / f"{work['name'].lower()}.{e}" for e in ("gif", "jpg")) if p.exists()), None)
+    # an animated .webp or .gif wins over a still .jpg
+    shot = next((p for p in (SHOTS / f"{work['name'].lower()}.{e}" for e in ("webp", "gif", "jpg")) if p.exists()), None)
     if shot:
-        mime = "image/gif" if shot.suffix == ".gif" else "image/jpeg"
+        mime = {".webp": "image/webp", ".gif": "image/gif"}.get(shot.suffix, "image/jpeg")
         sc.add(f'<image href="data:{mime};base64,{b64(shot)}" x="{f(x)}" width="{f(cw)}" height="169" '
                f'preserveAspectRatio="xMidYMin slice"/>')
     else:
