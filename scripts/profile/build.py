@@ -23,6 +23,9 @@ README = ROOT / "README.md"
 START, END = "<!-- works:start -->", "<!-- works:end -->"
 # The links row: icon and label. Their addresses are in README.md, where the links live.
 LINKS = [("globe", "saad.services"), ("tiktok", "TikTok"), ("instagram", "Instagram"), ("substack", "Substack")]
+# Private projects shown first in the Recent works row. Their repos are private, so the card links to saad.services.
+PINNED = [{"name": "RallyVision", "url": "https://www.saad.services/", "description": "", "language": "Python",
+           "topics": [], "updated": "2026-12-15"}]
 
 
 def main() -> None:
@@ -36,10 +39,11 @@ def main() -> None:
         old.unlink()
     pieces = {"header": header(), "chronicle": chronicle(days, st, works)}
     pieces |= {f"link-{i + 1}": link_tile(slug, label) for i, (slug, label) in enumerate(LINKS)}
-    pieces |= {f"work-{i + 1}": work_card(work, i) for i, work in enumerate(works)}
+    cards = (PINNED + works)[:3]
+    pieces |= {f"work-{i + 1}": work_card(work, i) for i, work in enumerate(cards)}
     for name, scene in pieces.items():
         (ASSETS / f"{name}.svg").write_text(scene.render())
-    write_works(works)
+    write_works(cards)
 
 
 def write_works(works: list[dict]) -> None:

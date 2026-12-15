@@ -73,6 +73,9 @@ def link_tile(slug: str, label: str) -> Scene:
 # Card copy for repos that are also on saad.services, shortened from the cards there.
 # A repo not listed here falls back to its GitHub description, language and topics.
 COPY = {
+    "rallyvision": ("RallyVision", "In development",
+                    "A computer-vision project for sports video. Early days; more to share soon.",
+                    ["Python", "Computer vision"]),
     "ballpark": ("Ballpark", "Web app · Finance",
                  "DCF and comparable-company valuation. Every input carries its source and date, "
                  "and exports to Excel keep live formulas.", ["TypeScript", "Finance"]),
@@ -108,7 +111,7 @@ def work_card(work: dict, index: int) -> Scene:
     if index == 0:
         sc.add(sc.text(PAD, 44, "Recent works", size=20, weight=600))
     if index == 2:
-        sc.add(sc.text(cell - PAD, 44, "3 newest public repos", size=13, fill=C["green"], anchor="end"))
+        sc.add(sc.text(cell - PAD, 44, "In development + newest public repos", size=13, fill=C["green"], anchor="end"))
     sc.add('<g transform="translate(0 64)">')
     shot = SHOTS / f"{work['name'].lower()}.jpg"
     if shot.exists():
