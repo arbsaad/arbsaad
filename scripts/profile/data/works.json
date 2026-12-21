@@ -3,7 +3,7 @@
  "works": [
   {
    "name": "Portfolio-risk-lab",
-   "url": "https://github.com/exfps/Portfolio-risk-lab",
+   "url": "https://github.com/arbsaad/Portfolio-risk-lab",
    "description": "Performance and risk analytics for a multi-asset portfolio: returns, drawdown, VaR, PDF/Excel export",
    "language": "Python",
    "topics": [
@@ -16,7 +16,7 @@
   },
   {
    "name": "reformat",
-   "url": "https://github.com/exfps/reformat",
+   "url": "https://github.com/arbsaad/reformat",
    "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
    "language": "Rust",
    "topics": [],
@@ -24,7 +24,7 @@
   },
   {
    "name": "ballpark",
-   "url": "https://github.com/exfps/ballpark",
+   "url": "https://github.com/arbsaad/ballpark",
    "description": "",
    "language": "TypeScript",
    "topics": [],

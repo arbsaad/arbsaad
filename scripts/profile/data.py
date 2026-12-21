@@ -17,7 +17,7 @@ from pathlib import Path
 DATA = Path(__file__).parent / "data"
 SAVED = DATA / "calendar.json"
 SAVED_WORKS = DATA / "works.json"
-USER = os.environ.get("PROFILE_USER", "exfps")
+USER = os.environ.get("PROFILE_USER", "arbsaad")
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
 weeks{contributionDays{date contributionCount}}}}}}"""
 
