@@ -43,7 +43,7 @@ def icon(slug: str, x: float, y: float, size: float) -> str:
 
 
 def header() -> Scene:
-    sc = Scene(WIDTH, 300, title="Saad / exfps. Languages: " + ", ".join(n for _, n in LANGUAGES))
+    sc = Scene(WIDTH, 300, title="Saad / arbsaad. Languages: " + ", ".join(n for _, n in LANGUAGES))
     pw = 522  # the photo at its own aspect ratio, 300 high
     sc.defs.append('<linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#000"/>'
                    '<stop offset=".4" stop-color="#000" stop-opacity="0"/></linearGradient>'
@@ -53,7 +53,7 @@ def header() -> Scene:
     # the ouroboros from saad.services, turning slowly
     sc.add(f'<g style="transform-origin:46px 37px;animation:spin 24s linear infinite">'
            f'<image href="data:image/png;base64,{b64(ART / "ouroboros.png")}" x="22" y="13" width="48" height="48"/></g>')
-    sc.add(sc.text(82, 44, "Saad", size=22, weight=600) + sc.text(140, 44, "/ exfps", size=22, fill=C["green"]))
+    sc.add(sc.text(82, 44, "Saad", size=22, weight=600) + sc.text(140, 44, "/ arbsaad", size=22, fill=C["green"]))
     sc.add(sc.text(PAD, 100, "Languages", font="label", size=10.5, fill=C["green"], weight=600, spacing=1.6))
     for i, (slug, name) in enumerate(LANGUAGES):
         x, y = PAD + (i // 4) * 160, 111 + (i % 4) * 28
