@@ -10,6 +10,14 @@
    "updated": "2026-12-23"
   },
   {
+   "name": "reformat",
+   "url": "https://github.com/arbsaad/reformat",
+   "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
+   "language": "Rust",
+   "topics": [],
+   "updated": "2026-12-23"
+  },
+  {
    "name": "Portfolio-risk-lab",
    "url": "https://github.com/arbsaad/Portfolio-risk-lab",
    "description": "Performance and risk analytics for a multi-asset portfolio: returns, drawdown, VaR, PDF/Excel export",
@@ -20,15 +28,7 @@
     "risk-management",
     "streamlit"
    ],
-   "updated": "2026-12-15"
-  },
-  {
-   "name": "reformat",
-   "url": "https://github.com/arbsaad/reformat",
-   "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
-   "language": "Rust",
-   "topics": [],
-   "updated": "2026-12-14"
+   "updated": "2026-12-23"
   }
  ]
 }
