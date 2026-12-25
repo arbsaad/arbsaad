@@ -2,6 +2,19 @@
  "source": "graphql",
  "works": [
   {
+   "name": "Portfolio-risk-lab",
+   "url": "https://github.com/arbsaad/Portfolio-risk-lab",
+   "description": "Performance and risk analytics for a multi-asset portfolio: returns, drawdown, VaR, PDF/Excel export",
+   "language": "Python",
+   "topics": [
+    "portfolio-analytics",
+    "python",
+    "risk-management",
+    "streamlit"
+   ],
+   "updated": "2026-12-24"
+  },
+  {
    "name": "ballpark",
    "url": "https://github.com/arbsaad/ballpark",
    "description": "",
@@ -15,19 +28,6 @@
    "description": "Friendly, local-first file workbench for macOS \u2014 images, PDFs, GIFs, and archives",
    "language": "Rust",
    "topics": [],
-   "updated": "2026-12-23"
-  },
-  {
-   "name": "Portfolio-risk-lab",
-   "url": "https://github.com/arbsaad/Portfolio-risk-lab",
-   "description": "Performance and risk analytics for a multi-asset portfolio: returns, drawdown, VaR, PDF/Excel export",
-   "language": "Python",
-   "topics": [
-    "portfolio-analytics",
-    "python",
-    "risk-management",
-    "streamlit"
-   ],
    "updated": "2026-12-23"
   }
  ]
